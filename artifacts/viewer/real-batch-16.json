@@ -1,0 +1,447 @@
+{
+ "scenario": {
+  "seed": 1,
+  "ticks": 60000,
+  "world": {
+   "width": 1600,
+   "height": 1000
+  },
+  "keyframeInterval": 500,
+  "statsInterval": 10,
+  "initialPopulation": 150,
+  "warmupTicks": 5000,
+  "minPopulation": 20,
+  "temperature": {
+   "base": 20,
+   "seasonAmplitude": 4,
+   "seasonPeriod": 6000
+  },
+  "events": [
+   {
+    "tick": 20000,
+    "type": "famine",
+    "factor": 0.2,
+    "duration": 3000
+   },
+   {
+    "tick": 35000,
+    "type": "temperature",
+    "delta": -12
+   },
+   {
+    "tick": 50000,
+    "type": "cataclysm",
+    "x": 800,
+    "y": 500,
+    "radius": 400
+   }
+  ]
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "survived": true,
+   "extinctAt": null,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 5.908203603000591,
+     "population": 222,
+     "species": 1
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 5.801445087232383,
+     "population": 163,
+     "species": 1
+    },
+    {
+     "tick": 50000,
+     "type": "cataclysm",
+     "diversity": 4.712955003286233,
+     "population": 130,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 6,
+   "finalPopulation": 108,
+   "finalHash": "5d15e3d6f50efec6"
+  },
+  {
+   "seed": 2,
+   "survived": true,
+   "extinctAt": null,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 5.893698708811514,
+     "population": 213,
+     "species": 1
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 5.413182023459438,
+     "population": 194,
+     "species": 1
+    },
+    {
+     "tick": 50000,
+     "type": "cataclysm",
+     "diversity": 5.697637918043688,
+     "population": 149,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 5,
+   "finalPopulation": 120,
+   "finalHash": "abbfe8439974044c"
+  },
+  {
+   "seed": 3,
+   "survived": true,
+   "extinctAt": null,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 5.371096898000893,
+     "population": 194,
+     "species": 1
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 5.734008721455724,
+     "population": 146,
+     "species": 1
+    },
+    {
+     "tick": 50000,
+     "type": "cataclysm",
+     "diversity": 4.378491131382663,
+     "population": 92,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 5,
+   "finalPopulation": 71,
+   "finalHash": "b565b0e70e1f725e"
+  },
+  {
+   "seed": 4,
+   "survived": false,
+   "extinctAt": 25097,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.416228461360153,
+     "population": 202,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 0,
+   "finalPopulation": 0,
+   "finalHash": "84f4548bb578a53b"
+  },
+  {
+   "seed": 5,
+   "survived": true,
+   "extinctAt": null,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.212332360121679,
+     "population": 195,
+     "species": 4
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 4.760650017895353,
+     "population": 179,
+     "species": 1
+    },
+    {
+     "tick": 50000,
+     "type": "cataclysm",
+     "diversity": 5.834444106002606,
+     "population": 155,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 4,
+   "finalPopulation": 107,
+   "finalHash": "61d0cea59766dc3c"
+  },
+  {
+   "seed": 6,
+   "survived": false,
+   "extinctAt": 23017,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 5.709155619569191,
+     "population": 186,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 0,
+   "finalPopulation": 0,
+   "finalHash": "eb02cf61153a828a"
+  },
+  {
+   "seed": 7,
+   "survived": false,
+   "extinctAt": 37937,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.025730618941604,
+     "population": 226,
+     "species": 2
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 5.86040960303851,
+     "population": 208,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 0,
+   "finalPopulation": 0,
+   "finalHash": "905fe37ee6b1e245"
+  },
+  {
+   "seed": 8,
+   "survived": false,
+   "extinctAt": 39822,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.1504968753527,
+     "population": 173,
+     "species": 1
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 5.635571228749648,
+     "population": 229,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 0,
+   "finalPopulation": 0,
+   "finalHash": "d1c87709f4879b0b"
+  },
+  {
+   "seed": 9,
+   "survived": true,
+   "extinctAt": null,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 5.258688707514887,
+     "population": 184,
+     "species": 1
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 5.391098689303721,
+     "population": 144,
+     "species": 1
+    },
+    {
+     "tick": 50000,
+     "type": "cataclysm",
+     "diversity": 5.043803553093066,
+     "population": 119,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 9,
+   "finalPopulation": 100,
+   "finalHash": "278c12f3d616a5fc"
+  },
+  {
+   "seed": 10,
+   "survived": false,
+   "extinctAt": 37562,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.513604712480459,
+     "population": 258,
+     "species": 2
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 6.7676766901701395,
+     "population": 200,
+     "species": 3
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 0,
+   "finalPopulation": 0,
+   "finalHash": "b18eccbc9dffedce"
+  },
+  {
+   "seed": 11,
+   "survived": false,
+   "extinctAt": 26551,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.52776439979522,
+     "population": 206,
+     "species": 2
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 0,
+   "finalPopulation": 0,
+   "finalHash": "44950b82d12e7469"
+  },
+  {
+   "seed": 12,
+   "survived": false,
+   "extinctAt": 25882,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.439434787301628,
+     "population": 198,
+     "species": 4
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 0,
+   "finalPopulation": 0,
+   "finalHash": "d14e96ecff03f598"
+  },
+  {
+   "seed": 13,
+   "survived": true,
+   "extinctAt": null,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 5.829795542406809,
+     "population": 203,
+     "species": 1
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 6.170914833578015,
+     "population": 185,
+     "species": 2
+    },
+    {
+     "tick": 50000,
+     "type": "cataclysm",
+     "diversity": 5.432442059823607,
+     "population": 175,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 4,
+   "finalPopulation": 150,
+   "finalHash": "d9fc8257bea85237"
+  },
+  {
+   "seed": 14,
+   "survived": true,
+   "extinctAt": null,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.211284320453091,
+     "population": 189,
+     "species": 2
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 6.304905756946125,
+     "population": 154,
+     "species": 3
+    },
+    {
+     "tick": 50000,
+     "type": "cataclysm",
+     "diversity": 5.375026237351898,
+     "population": 121,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 11,
+   "finalPopulation": 104,
+   "finalHash": "91c4e32148f77719"
+  },
+  {
+   "seed": 15,
+   "survived": false,
+   "extinctAt": 25867,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.179691931050716,
+     "population": 277,
+     "species": 1
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 0,
+   "finalPopulation": 0,
+   "finalHash": "4aa7b6163fe602b8"
+  },
+  {
+   "seed": 16,
+   "survived": true,
+   "extinctAt": null,
+   "preCatastrophe": [
+    {
+     "tick": 20000,
+     "type": "famine",
+     "diversity": 6.310132609863054,
+     "population": 249,
+     "species": 1
+    },
+    {
+     "tick": 35000,
+     "type": "temperature",
+     "diversity": 6.493649821679811,
+     "population": 198,
+     "species": 3
+    },
+    {
+     "tick": 50000,
+     "type": "cataclysm",
+     "diversity": 6.889818372713513,
+     "population": 208,
+     "species": 5
+    }
+   ],
+   "minPopulationAfterFirstCatastrophe": 12,
+   "finalPopulation": 163,
+   "finalHash": "e4798d1f46a49e59"
+  }
+ ]
+}

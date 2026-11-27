@@ -1,0 +1,16 @@
+{
+  "seed": 2,
+  "ticks": 60000,
+  "world": { "width": 1600, "height": 1000 },
+  "keyframeInterval": 500,
+  "statsInterval": 10,
+  "initialPopulation": 150,
+  "warmupTicks": 5000,
+  "minPopulation": 20,
+  "temperature": { "base": 20, "seasonAmplitude": 4, "seasonPeriod": 6000 },
+  "events": [
+    { "tick": 20000, "type": "famine", "factor": 0.2, "duration": 3000 },
+    { "tick": 35000, "type": "temperature", "delta": -12 },
+    { "tick": 50000, "type": "cataclysm", "x": 800, "y": 500, "radius": 400 }
+  ]
+}

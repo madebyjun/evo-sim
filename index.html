@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>進化ビューア</title>
+<link rel="stylesheet" href="src/viewer/style.css">
+</head>
+<body>
+<div id="app">
+  <section id="stage">
+    <div id="world-wrap">
+      <canvas id="world"></canvas>
+      <div id="chips"></div>
+      <div id="color-mode" class="seg" role="group">
+        <button data-mode="hue" aria-pressed="true">色相</button>
+        <button data-mode="species" aria-pressed="false">種</button>
+      </div>
+      <div id="notice" hidden></div>
+    </div>
+    <aside id="side">
+      <header>
+        <nav class="seg" id="tabs">
+          <button data-tab="events" aria-pressed="true">出来事</button>
+          <button data-tab="creature" aria-pressed="false">個体</button>
+          <button data-tab="batch" aria-pressed="false">バッチ</button>
+        </nav>
+        <span id="run-name"></span>
+        <button id="open" class="btn">開く</button>
+        <button id="save" class="btn">保存</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </header>
+      <div id="panel-events" class="panel"></div>
+      <div id="panel-creature" class="panel" hidden></div>
+      <div id="panel-batch" class="panel" hidden></div>
+    </aside>
+  </section>
+  <section id="timeline"></section>
+</div>
+<script type="module" src="src/viewer/main.js"></script>
+</body>
+</html>

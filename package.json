@@ -1,0 +1,11 @@
+{
+  "name": "evo-sim",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "e2e": "node test/e2e.mjs --sim real && node test/e2e-workers.mjs --sim real",
+    "batch": "node src/replay/batch.js scenarios/default.json --seeds 1-20 --out test/out/batch-real.json --sim real"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "seed": 3,
+  "ticks": 6000,
+  "world": { "width": 1600, "height": 1000 },
+  "keyframeInterval": 500,
+  "statsInterval": 10,
+  "initialPopulation": 150,
+  "warmupTicks": 1000,
+  "minPopulation": 20,
+  "temperature": { "base": 20, "seasonAmplitude": 4, "seasonPeriod": 6000 },
+  "events": [
+    { "tick": 2500, "type": "cataclysm", "x": 800, "y": 500, "radius": 1200 }
+  ]
+}
