@@ -6,7 +6,7 @@
 export type CatastropheSpec =
   | { tick: number; type: 'temperature'; delta: number; duration?: number } // duration 省略 = 恒久
   | { tick: number; type: 'famine'; factor: number; duration: number }       // 餌の再生速度に factor を掛ける
-  | { tick: number; type: 'cataclysm'; x: number; y: number; radius: number }; // 範囲内の個体と餌を即消滅
+  | { tick: number; type: 'cataclysm'; x?: number; y?: number; radius: number }; // 範囲内の個体と餌を即消滅。x・y を省くと、その時点で最も個体の多い餌場の中心。SimEvent の spec には決まった座標が入る
 
 export interface Scenario {
   seed: number;                 // uint32

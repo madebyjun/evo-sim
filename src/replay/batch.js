@@ -9,7 +9,7 @@ function runOne(createSim, scenario) {
   const store = recordAll(sim, scenario, { keyframes: false });
   const catastrophes = store.events.filter((e) => e.type === 'catastrophe');
   const extinction = store.events.find((e) => e.type === 'extinction') ?? null;
-  // 個体数を数えるために stats() を追加で呼ばない：births/deaths がリセットされて状態（と hash）が変わる。
+  // 個体数を数えるために stats() を追加で呼ばない：births/deaths がリセットされ、記録した統計の births/deaths が再生側とずれる。
   const finalPopulation = sim.frame().creatures.length;
 
   // 災害と同じ tick のサンプルは使わない：step の後に取られているので、すでに被害を含んでいる。

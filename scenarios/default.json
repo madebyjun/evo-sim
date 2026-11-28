@@ -9,8 +9,8 @@
   "minPopulation": 20,
   "temperature": { "base": 20, "seasonAmplitude": 4, "seasonPeriod": 6000 },
   "events": [
-    { "tick": 20000, "type": "famine", "factor": 0.2, "duration": 3000 },
-    { "tick": 35000, "type": "temperature", "delta": -12 },
-    { "tick": 50000, "type": "cataclysm", "x": 800, "y": 500, "radius": 400 }
+    { "tick": 20000, "type": "famine", "factor": 0.25, "duration": 3000 },
+    { "tick": 35000, "type": "temperature", "delta": -10 },
+    { "tick": 50000, "type": "cataclysm", "radius": 300 }
   ]
 }

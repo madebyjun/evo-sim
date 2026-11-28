@@ -73,6 +73,7 @@ export function createSim(scenario) {
   const trigger = (spec, out) => {
     let killed = 0;
     if (spec.type === 'cataclysm') {
+      if (spec.x === undefined || spec.y === undefined) spec = { ...spec, x: width / 2, y: height / 2 };
       const before = st.creatures.length;
       st.creatures = st.creatures.filter((c) => torusDist(c.x, c.y, spec.x, spec.y) > spec.radius);
       killed = before - st.creatures.length;

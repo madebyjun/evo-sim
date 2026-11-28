@@ -496,6 +496,7 @@ export function createSim(scenario) {
   function startEvent(spec, events) {
     let killed = 0;
     if (spec.type === 'cataclysm') {
+      if (spec.x === undefined || spec.y === undefined) spec = { ...spec, ...densestPatch() };
       const r2 = spec.radius * spec.radius;
       const inside = (x, y) => {
         let dx = Math.abs(x - spec.x) % W;
@@ -516,6 +517,27 @@ export function createSim(scenario) {
       active.push({ spec, end: null });
     }
     events.push({ tick, type: 'catastrophe', spec, killed });
+  }
+
+  function densestPatch() {
+    const reach2 = 4 * P.foodPatchRadius * P.foodPatchRadius;
+    let best = 0;
+    let bestCount = -1;
+    for (let k = 0; k < patchX.length; k++) {
+      let count = 0;
+      for (const c of creatures) {
+        let dx = Math.abs(c.x - patchX[k]) % W;
+        let dy = Math.abs(c.y - patchY[k]) % H;
+        if (dx > HW) dx = W - dx;
+        if (dy > HH) dy = H - dy;
+        if (dx * dx + dy * dy <= reach2) count++;
+      }
+      if (count > bestCount) {
+        best = k;
+        bestCount = count;
+      }
+    }
+    return { x: patchX[best], y: patchY[best] };
   }
 
   function randomSpec() {
@@ -634,6 +656,7 @@ export function createSim(scenario) {
         P.toleranceCost * g[T_TOL] +
         P.speedCost * g[MAX_SPEED];
       cost *= 1 + P.stressCost * stress * stress;
+      if (c.age < P.juvenileAge) cost += (P.growthCost * P.energyCapacity * g[SIZE]) / P.juvenileAge;
       if (off > 1) cost += P.overToleranceDrain * (off - 1) * P.energyCapacity * g[SIZE];
       c.e -= cost;
       c.age++;
@@ -897,7 +920,7 @@ export function createSim(scenario) {
     return null;
   }
 
-  for (let i = 0; i < Math.floor(P.foodMax / 2); i++) spawnFood();
+  for (let i = 0; i < Math.floor(P.foodMax * P.initialFoodFraction); i++) spawnFood();
   for (let i = 0; i < scenario.initialPopulation; i++) creatures.push(randomCreature());
 
   return {

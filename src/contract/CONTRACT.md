@@ -74,6 +74,7 @@ A が定義して追記する（A はこの節に限り編集してよい）。
 | `foodRate` | 2 | 1 tick に湧く餌の個数（飢饉の factor が掛かる） |
 | `foodEnergy` | 12 | 餌 1 個のエネルギー |
 | `foodMax` | 2000 | 餌の総数の上限。餌場ごと・一様分に按分する |
+| `initialFoodFraction` | 0.1 | 開始時に置く餌 = これ × foodMax。少ないほど早く餌が制約になり、餌探索への選択が早く始まる |
 | `foodPatches` | 5 | 餌場の数。位置は seed だけで決まる |
 | `foodPatchRadius` | 90 | 餌場の広がり（2 次元ガウスの sd） |
 | `foodUniformFraction` | 0.1 | 餌場の外に一様に湧く割合 |
@@ -88,8 +89,9 @@ A が定義して追記する（A はこの節に限り編集してよい）。
 | `maxTurn` | 0.5 | 1 tick の最大旋回角（ラジアン） |
 | `eatRadius` | 1 | 餌に届く距離 = これ + `eatRadiusPerSize` × 体の大きさ |
 | `eatRadiusPerSize` | 5 | 同上 |
-| `mateDistance` | 20 | 交配が成立する距離 |
+| `mateDistance` | 30 | 交配が成立する距離 |
 | `mateCooldown` | 40 | 交配後、次に交配できるまでの tick |
+| `growthCost` | 0.2 | 幼体期に成長のため追加で払う総量 = これ × 最大エネルギー（juvenileAge で均等割り）。初期エネルギーの少ない子が育たないので、繁殖しきい値が下限に張り付かない |
 | `reproInvest` | 0.5 | 親 1 体が子に渡す量 = これ × reproThreshold × 最大エネルギー |
 | `juvenileAge` | 100 | この tick 未満は juvenile（交配不可、体は 0.5→1 倍に成長） |
 | `elderAge` | 2400 | この tick 以上は elder（交配不可） |
