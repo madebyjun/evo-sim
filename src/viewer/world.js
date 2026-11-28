@@ -15,6 +15,7 @@ const wrapDelta = (d, size) => d - size * Math.round(d / size);
 export function createWorld(canvas, chipsEl) {
   /** @type {Scenario} */
   let scenario = null;
+  let catastrophes = [];
   /** @type {Frame} */
   let frame = null;
   let theme = null;
@@ -37,8 +38,14 @@ export function createWorld(canvas, chipsEl) {
     dirty = true;
   }
 
+  function setCatastrophes(list) {
+    catastrophes = list;
+    chipKey = null;
+  }
+
   function setScenario(s) {
     scenario = s;
+    catastrophes = [];
     frame = null;
     cam.x = s.world.width / 2;
     cam.y = s.world.height / 2;
@@ -66,7 +73,7 @@ export function createWorld(canvas, chipsEl) {
 
   function updateChips() {
     const t = frame.tick;
-    const active = scenario.events.filter((e) => e.type !== 'cataclysm' ? t >= e.tick && t < eventEnd(e, Infinity) : t >= e.tick && t < e.tick + SCAR_TICKS);
+    const active = catastrophes.filter((e) => e.type !== 'cataclysm' ? t >= e.tick && t < eventEnd(e, Infinity) : t >= e.tick && t < e.tick + SCAR_TICKS);
     const key = `${frame.temperature.toFixed(1)}|${active.map((e) => `${e.tick}:${e.duration ? Math.round(((t - e.tick) / e.duration) * 50) : 0}`)}`;
     if (key === chipKey) return;
     chipKey = key;
@@ -119,7 +126,7 @@ export function createWorld(canvas, chipsEl) {
     const tileW = W * k;
     const tileH = H * k;
 
-    for (const e of scenario.events) {
+    for (const e of catastrophes) {
       if (e.type !== 'cataclysm') continue;
       const dt = frame.tick - e.tick;
       if (dt < 0 || dt >= SCAR_TICKS) continue;
@@ -264,7 +271,7 @@ export function createWorld(canvas, chipsEl) {
   }
 
   return {
-    setTheme, setScenario, draw, pick,
+    setTheme, setScenario, setCatastrophes, draw, pick,
     setFrame(f) { frame = f; dirty = true; },
     setSelection(id, range) { selectedId = id; senseRange = range; dirty = true; },
     setColorMode(mode, indexOf) { colorMode = mode; speciesIndex = indexOf; dirty = true; },

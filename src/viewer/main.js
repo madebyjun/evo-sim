@@ -117,7 +117,8 @@ async function open(input, name) {
   notice('');
   const r = S.replay;
   Object.assign(S, { frame: null, detail: null, tick: 0, inflight: false, blocked: false, seekTo: Math.min(Number(params.get('t')) || 0, Math.max(0, r.computedUntil)), selectedId: -1, speciesOrder: [], slotOf: new Map(), slotOwner: new Array(8).fill(-1), lastSeen: new Map(), scanned: 0, dataDirty: true });
-  $('run-name').textContent = name;
+  $('run-name').textContent = `seed ${r.scenario.seed}`;
+  $('run-name').title = name;
   world.setScenario(r.scenario);
   world.setSelection(-1, 0);
   timeline.setScenario(r.scenario, r.totalTicks);
@@ -133,6 +134,7 @@ function syncData() {
   for (; S.scanned < stats.length; S.scanned++) claimSlots(stats[S.scanned]);
   timeline.setData(stats, r.events(), r.computedUntil, S.speciesOrder, speciesIndex);
   eventsPanel.update(r.events(), speciesColor, S.tick, S.speciesOrder.length);
+  world.setCatastrophes(r.events().filter((e) => e.type === 'catastrophe').map((e) => e.spec));
 }
 
 // 初出順に 8 色を配って残りを「他」に畳まない：本物の sim は短命な種を数十個出すので、ほとんどが灰色になる。

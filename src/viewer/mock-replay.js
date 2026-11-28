@@ -67,7 +67,9 @@ export function createMockReplay(input, opts = {}) {
   const rate = opts.rate ?? 5000;
   const fate = opts.fate ?? 'survive';
   const instant = opts.instant || isRunFile;
-  const events = [...scenario.events].sort((a, b) => a.tick - b.tick);
+  const events = scenario.events
+    .map((e) => (e.type === 'cataclysm' && (e.x === undefined || e.y === undefined) ? { ...e, x: scenario.world.width / 2, y: scenario.world.height / 2 } : e))
+    .sort((a, b) => a.tick - b.tick);
   const doomTick = fate === 'extinct' && events.length ? events[events.length - 1].tick : Infinity;
 
   const patches = Array.from({ length: 9 }, (_, k) => ({ x: rnd(seed, k, 101) * W, y: rnd(seed, k, 102) * H }));

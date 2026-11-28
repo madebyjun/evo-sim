@@ -46,11 +46,13 @@ button, select { font: inherit; color: inherit; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 3px 11px; cursor: pointer; }
 .btn:hover, .seg button:hover { color: var(--ink); }
+.seg button, .btn { white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 #side { flex: 1; min-width: 320px; display: flex; flex-direction: column; background: var(--surface); border-radius: 8px; overflow: hidden; }
 #side header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-#run-name { flex: 1; text-align: right; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#run-name { flex: 1; min-width: 0; overflow: hidden; text-align: right; color: var(--muted); font-size: 12px; white-space: nowrap; }
+@container side (max-width: 380px) { #run-name { visibility: hidden; } }
 .panel { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px; }
 .panel[hidden] { display: none; }
 .empty { height: 100%; display: grid; place-items: center; color: var(--muted); }
